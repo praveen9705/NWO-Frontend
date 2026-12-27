@@ -1,9 +1,18 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEW WORLD ORDER</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="title.ttf" as="font" type="font/ttf" crossorigin><title>NEW WORLD ORDER</title>
 <link rel="icon" href="logo.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#070714;color:white;font-family:Arial,sans-serif}
-header{background:linear-gradient(100deg,#131128,#0b0c1c 66%,#110f24);border-top:clamp(2px,.2vw,4px) solid #38383a}
+html{--bar:min(5.33vw,109px);scroll-padding-top:var(--bar);scroll-snap-type:y proximity}
+body{padding-top:var(--bar)}
+body>main,body>article{min-height:calc(100vh - var(--bar));min-height:calc(100dvh - var(--bar));scroll-snap-align:start}
+body>article:not(#about){display:grid;align-content:center;grid-template-columns:minmax(0,1fr)}
+body>article:is(#achievements,#alliances,#offer,#leaders,#about){padding-block:clamp(28px,5svh,76px)}
+body>article[id]>*{min-width:0}
+#achievements>svg{position:absolute}
+@media(max-height:500px){html{scroll-snap-type:none}}
+@media(max-width:1100px){html{--bar:78px}}
+header{height:var(--bar);position:fixed;inset:0 0 auto;z-index:100;background:linear-gradient(100deg,#131128,#0b0c1c 66%,#110f24);border-top:clamp(2px,.2vw,4px) solid #38383a}
 nav,.brand,#links,a{display:flex;align-items:center}nav{height:min(5.13vw,105px);padding:0 5.22% 0 4.73%;justify-content:space-between;position:relative}
 a{color:#ccccdf;text-decoration:none;font-weight:700;font-size:min(1.11vw,23px);letter-spacing:-.025em;position:relative}
 .brand{gap:.8vw}.brand img{width:min(4.68vw,96px);aspect-ratio:1;object-fit:contain;background:black;border-radius:50%;border:1px solid #81bdff}
@@ -11,18 +20,324 @@ a{color:#ccccdf;text-decoration:none;font-weight:700;font-size:min(1.11vw,23px);
 #links{gap:min(1.84vw,38px)}a[aria-current],a:hover{color:#9de9ff}
 #links a[aria-current]:after{content:"";position:absolute;top:calc(100% + .85vw);height:clamp(2px,.2vw,4px);width:100%;border-radius:8px;background:linear-gradient(90deg,#ac6bff,#89eeff);box-shadow:0 0 14px #987aff}
 #links .join{color:white;gap:.85vw;justify-content:center;background:linear-gradient(110deg,#793bd6,#5745d3);width:min(9.25vw,190px);height:min(3.28vw,67px);border:1px solid #ae85ff;border-radius:min(.65vw,13px);box-shadow:0 0 26px #8053ea33}
-.join svg{width:1em}.join:hover{filter:brightness(1.2)}button,dialog{background:#131128;color:white;border:1px solid #8261cf;border-radius:10px;padding:12px;cursor:pointer}#toggle{display:none}dialog{padding:26px;text-align:center;cursor:auto}dialog::backdrop{background:#0009}h2{margin-top:0}
+.join svg{width:1em}.join:hover{filter:brightness(1.2)}button{background:#131128;color:white;border:1px solid #8261cf;border-radius:10px;padding:12px;cursor:pointer}#toggle{display:none}h2{margin-top:0}
 @media(max-width:1100px){
 nav{height:76px;padding:0 4%}.brand img{width:54px}.brand span{width:min(47vw,190px)}.brand{gap:10px}#toggle{display:block;font-size:22px;line-height:20px}#links{display:none;position:absolute;top:100%;left:0;width:100%;background:#100f23;padding:14px 5% 24px;gap:0;align-items:start;flex-direction:column;max-height:calc(100dvh - 80px);overflow:auto}#links.open{display:flex}#links a{font-size:17px;height:46px}#links a[aria-current]:after{top:92%}#links .join{width:140px;height:46px;margin-top:12px;gap:12px}}
 </style>
+<body id="home">
+<video autoplay muted loop playsinline poster="poster.jpg" src="storm.mp4?v=3" aria-hidden="true"></video>
 <header><nav aria-label="Main"><a class="brand" href="#home" aria-label="New World Order home"><img src="logo.png" alt=""><span></span></a>
 <button id="toggle" aria-label="Menu" aria-controls="links" aria-expanded="false">☰</button>
-<div id="links"><a href="#home" aria-current="page">Home</a><a href="#achievements">Achievements</a><a href="#alliances">Alliances</a><a href="#offer">What We Offer?</a><a href="#leaders">Leaders</a><a href="#about">About Us</a><a class="join" href="#join">Join Us<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div></nav></header>
-<dialog><h2></h2><p>Coming soon</p><form method="dialog"><button>Close</button></form></dialog>
+<div id="links"><a href="#home" aria-current="page">Home</a><a href="#achievements">Achievements</a><a href="#alliances">Alliances</a><a href="#offer">What We Offer?</a><a href="#leaders">Leaders</a><a href="#about">About Us</a><a class="join" href="https://chat.whatsapp.com/FxWvcqEw9RU3EVXYesVYLQ?s=cl&amp;p=i&amp;iam=2" referrerpolicy="no-referrer">Join Us<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div></nav></header>
+<main>
+
+<section><h1 aria-label="NEW WORLD ORDER"><span class="word" aria-hidden="true"><span style="--delay:100ms;--x:-18%;--y:42%">N</span><span style="--delay:165ms;--x:-15%;--y:-38%">E</span><span style="--delay:230ms;--x:-12%;--y:42%">W</span></span> <span class="word" aria-hidden="true"><span style="--delay:295ms;--x:-9%;--y:-38%">W</span><span style="--delay:360ms;--x:-6%;--y:42%">O</span><span style="--delay:425ms;--x:-3%;--y:-38%">R</span><span style="--delay:490ms;--x:0%;--y:42%">L</span><span style="--delay:555ms;--x:3%;--y:-38%">D</span></span> <span class="word" aria-hidden="true"><span style="--delay:620ms;--x:6%;--y:42%">O</span><span style="--delay:685ms;--x:9%;--y:-38%">R</span><span style="--delay:750ms;--x:12%;--y:42%">D</span><span style="--delay:815ms;--x:15%;--y:-38%">E</span><span style="--delay:880ms;--x:18%;--y:42%">R</span></span></h1>
+<h2>HISTORY HAS BEEN WRITTEN</h2>
+<p>First Alliance Ever to Win ABR in Their Debut Battle Royale</p></section>
+<audio loop preload="none" src="anthem.mp3"></audio>
+</main>
+<style>
+
+#achievements{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:2vw 6.5vw 2.6vw;background:radial-gradient(ellipse at 50% 45%,#0c1b38ce,#060a18df 46%,#04050df0 78%);border-top:1px solid #8468ff;color:#f6f6ff}
+#achievements canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#achievements h2{font:normal 5.15vw/1 Title,Impact,sans-serif;margin:0 0 3vw;letter-spacing:.01em;text-shadow:0 4px 14px #000}
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:center;gap:2.1vw}
+.cup{height:18.4vw;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:1.35vw;color:#b69aff;border:1px solid #51416f;background:radial-gradient(ellipse at 50% 0,#281f43,#121024 82%)}
+.cup.feature{height:20.5vw;color:#9debff;border-color:#395a7c;background:radial-gradient(ellipse at 50% 0,#203447,#0f1221 85%)}
+.cup svg{width:4vw;height:4vw;filter:drop-shadow(0 0 1vw currentColor);margin-bottom:1.5vw}
+.cup strong{font:normal 3vw/1.1 Title,Impact,sans-serif;letter-spacing:-.024em;color:#f6f6ff;text-shadow:0 .2vw .6vw #000}
+.cup small,.cup b{font:800 max(11px,1vw)/1.2 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:1vw}
+.cup b{margin:0 0 .5vw;font-size:max(12px,1.15vw);letter-spacing:.14em}
+.feature svg{margin-bottom:1.1vw}
+#achievements p{margin:3vw 0 0;font:normal 2.65vw/1.2 Title,Impact,sans-serif}
+#achievements span{color:#a7ebff}
+@media(max-width:1100px){#achievements{padding:36px 4vw}.cup{height:max(185px,19vw)}.cup.feature{height:max(212px,22vw)}.cup svg{width:44px;height:44px}.cup strong{font-size:3.35vw}#achievements h2{font-size:max(44px,6vw)}#achievements p{font-size:max(26px,3vw)}}
+@media(max-width:720px){
+#achievements{padding-inline:0}
+.podium{--card:clamp(180px,55vw,310px);display:flex;flex-wrap:nowrap;gap:14px;width:100%;padding:0 calc((100% - var(--card))/2) 16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-color:#7352b2 transparent;scrollbar-width:thin}
+.podium::-webkit-scrollbar{height:6px}
+.podium::-webkit-scrollbar-thumb{background:#7352b2;border-radius:8px}
+.cup,.cup.feature{flex:0 0 var(--card);min-width:0;height:calc(var(--card) * .98);border-radius:18px;padding:10px;scroll-snap-align:center;scroll-snap-stop:always}
+.cup.feature{height:calc(var(--card) * 1.09)}
+.cup strong{font-size:clamp(22px,5.5vw,32px);white-space:nowrap}
+.cup svg{margin-bottom:12px}
+.cup small{margin-top:10px}
+.cup b{margin-bottom:6px}
+#achievements h2{margin-bottom:clamp(24px,8vw,44px);font-size:clamp(36px,9vw,48px)}
+#achievements p{margin:24px 14px 0;font-size:clamp(19px,4.7vw,27px);text-wrap:balance}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<article id="achievements" aria-labelledby="awards-title">
+<canvas width="1700" height="680" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cup" viewBox="0 0 80 80">
+<g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M19 8h42v16q0 21-21 28-21-7-21-28ZM19 14H5q0 22 17 24m39-24h14q0 22-17 24M40 52v14m-8 0h16l5 7H27Z"/></g>
+<path fill="currentColor" d="m40 16 4 8 9 1-6.5 6.5L48 41l-8-4.5-8 4.5 1.5-9.5L27 25l9-1Z"/></symbol></svg>
+<h2 id="awards-title">ACHIEVEMENTS</h2>
+<div class="podium" role="region" aria-label="Championship cards" tabindex="0">
+<div class="cup"><svg aria-hidden="true"><use href="#cup"/></svg><strong>8x YC</strong><small>Champions</small></div>
+<div class="cup feature"><svg aria-hidden="true"><use href="#cup"/></svg><b>ABR</b><strong>9 | 12 | 14 | 16</strong><small>Champions</small></div>
+<div class="cup"><svg aria-hidden="true"><use href="#cup"/></svg><strong>YC-37 | EYC-4</strong><small>Champions</small></div>
+</div>
+<p>More Than an Alliance. <span>A Family of Champions</span></p>
+</article>
+<style>
+#alliances{padding:3.4vw 6.5vw 8vw;background:linear-gradient(#04071acc,#030619b8);border-block:1px solid #7556bf}
+.all-head{display:flex;align-items:center;gap:clamp(8px,.8vw,18px);margin-bottom:2.3vw}
+.all-head h2{font:normal 5.15vw/1 Title,Impact,sans-serif;color:white;margin:0 auto 0 0;text-shadow:0 4px 16px #000}
+.all-head button{width:clamp(44px,3.45vw,76px);aspect-ratio:1;display:grid;place-items:center;padding:0;background:#19172f;border-color:#64508d;color:#b8efff}
+.all-head button:hover,.all-head button:focus-visible{background:#392960;border-color:#9bddff}
+.all-head svg{width:55%}
+#rail{overflow:hidden;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;--gap:1.35vw;--size:calc((100% - 3 * var(--gap))/4)}
+#rail:active{cursor:grabbing}
+#logos{display:flex;gap:var(--gap);will-change:transform}
+#logos img{flex:none;width:var(--size);aspect-ratio:1;object-fit:contain;border-radius:clamp(14px,1.2vw,30px);border:1px solid #59427d;background:#000;pointer-events:none}
+@media(max-width:1100px){#alliances{padding:40px 4vw 64px}#rail{--size:calc((100% - 2 * var(--gap))/3)}.all-head{margin-bottom:24px}.all-head h2{font-size:clamp(35px,7vw,62px)}}
+@media(max-width:800px){#rail{--gap:14px;--size:calc((100% - var(--gap))/2)}}
+@media(max-width:540px){#rail{--size:85%}.all-head h2{font-size:11vw}}
+</style>
+<article id="alliances" aria-labelledby="all-title">
+<div class="all-head"><h2 id="all-title">ALLIANCES</h2>
+<button aria-label="Previous alliance" aria-controls="rail"><svg viewBox="0 0 36 20" stroke="currentColor" stroke-width="2" fill="none"><path d="M34 10H2l7-7m-7 7 7 7"/></svg></button>
+<button aria-label="Next alliance" aria-controls="rail"><svg viewBox="0 0 36 20" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 10h32l-7-7m7 7-7 7"/></svg></button></div>
+<div id="rail" tabindex="0" role="group" aria-label="Alliance logos"><div id="logos"></div></div>
+</article>
+<style>
+.community{padding:5vw 6.5vw 6.8vw;text-align:center;background:linear-gradient(#08091dba,#060719cf);border-bottom:1px solid #493966}
+.community h2{font:normal 5.15vw/1 Title,Impact,sans-serif;margin:0 0 2.5vw}
+.community ul{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1.3vw}
+.community li{display:flex;align-items:center;text-align:left;gap:1.3vw;padding:1.5vw;min-height:5.9vw;background:#151327;border:1px solid #40355e;border-radius:1.15vw;font-size:clamp(15px,1.24vw,30px);font-weight:700;color:#f6f4ff;line-height:1.3}
+.community svg{flex:none;width:max(28px,2.1vw);stroke:#b292ff;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.community li:nth-child(even) svg{stroke:#9feaff}
+#leaders li{background:linear-gradient(120deg,#201a3beF,#0e1026f5);border-color:#645097;min-height:11.25vw;font-size:clamp(17px,1.45vw,36px)}
+#leaders img{width:6.5vw;aspect-ratio:1;border-radius:50%;border:1px solid #abe4ff;box-shadow:0 0 24px #99dfff26}
+#leaders svg{display:block;stroke:#ffda77;width:max(23px,1.7vw);margin-bottom:.4vw}
+#leaders small{display:block;color:#aee9ff;font-size:max(12px,1vw);letter-spacing:.03em;margin-top:.6vw}
+@media(max-width:1100px){
+.community{padding:46px 4vw 60px}.community h2{font-size:clamp(38px,6vw,65px);margin-bottom:28px}
+.community li{padding:18px;gap:14px;border-radius:16px}
+#offer ul{grid-template-columns:repeat(2,1fr)}
+#leaders img{width:66px}#leaders li{padding:16px 12px;gap:10px}
+}
+@media(max-width:900px){#leaders ul{grid-template-columns:1fr;max-width:510px;margin:auto;gap:14px}#leaders li{padding:20px;gap:18px}#leaders img{width:78px}}
+@media(max-width:650px){#offer ul{grid-template-columns:1fr;gap:12px}.community h2{font-size:10vw}}
+</style>
+<article class="community" id="offer" aria-labelledby="benefits-title">
+<h2 id="benefits-title">WHAT WE OFFER?</h2>
+<ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg>Dedicated Squad Rush Support</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v4H3z M5 12v9h14v-9M12 21V8C0 8 6-4 12 8c6-12 12 0 0 0Z"/></svg>Weekly L10 SR Rewards</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7Z"/></svg>Expert YC &amp; ABR Guidance</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg>30 Boosts/Day | Pro Strategies</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h15v11H8l-5 4ZM7 9h7M21 9v12l-5-3h-5"/></svg>Active Discords &amp; WhatsApp</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h10l10 10-9 9L2 11Z"/><circle cx="7.5" cy="8" r="1.6"/></svg>Prestigious NWO Tag</li>
+</ul></article>
+<article class="community" id="leaders" aria-labelledby="leaders-title">
+<h2 id="leaders-title">ALLIANCE LEADERS</h2><ul>
+<li><img src="alliances/4.webp" alt="" loading="lazy"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l5 4 5-6 5 6 5-4-3 12H5ZM6 21h12"/></svg>Ottoman Empire<small>NWO APEX</small></div></li>
+<li><img src="alliances/7.webp" alt="" loading="lazy"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l5 4 5-6 5 6 5-4-3 12H5ZM6 21h12"/></svg>NWO || MAHAKAAL<small>NWO STRIKERS</small></div></li>
+<li><img src="alliances/9.webp" alt="" loading="lazy"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l5 4 5-6 5 6 5-4-3 12H5ZM6 21h12"/></svg>NWO | SHADOW FIGHTERS<small>NWO DOMINATORS</small></div></li>
+</ul></article>
+<style>
+body{isolation:isolate}
+body>video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none;background:#030514 url(poster.jpg) center/cover}
+#about{display:grid;grid-template-columns:45fr 49fr;align-items:center;gap:6%;padding:5.25vw 6%;background:linear-gradient(115deg,#0e0b22f5,#06091afb);color:#f6f4ff;border-top:1px solid #8468ff88}
+.crest{margin:0;position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;aspect-ratio:1.14;border:1px solid #9974ff70;background:radial-gradient(circle,#193e7d88,transparent 70%),linear-gradient(120deg,#17132f,#070919);overflow:hidden}
+.crest:before{content:"";position:absolute;inset:0;margin:auto;width:64%;aspect-ratio:1;border:1px solid #91eaff55;border-radius:50%;box-shadow:0 0 0 1.8vw #815dff12,0 0 0 4vw #9172ff09;z-index:-1}
+.crest img{width:100%;height:clamp(210px,25vw,560px);object-fit:contain;mix-blend-mode:screen}
+.crest figcaption{text-align:center;font:clamp(12px,1vw,26px) Georgia,serif;color:#b99cff;letter-spacing:.28em}
+.crest b{display:block;font-size:1.4em;color:#a1eaff;margin-top:.5em}
+.legacy>strong{color:#b69aff;letter-spacing:.22em;font-size:clamp(11px,.85vw,20px)}
+#about h2{font:700 clamp(46px,4.15vw,110px)/1 Georgia,serif;margin:.4em 0 .65em;color:white}
+#about h2 span{color:#9de9ff}
+#about h3{font:700 clamp(16px,1.14vw,30px) Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#aee9ff;margin:0 0 1.1em}
+#about p{font-size:clamp(15px,1vw,25px);line-height:1.6;color:#c7c7de;margin:0 0 2em}
+#about ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:4%;counter-reset:person}
+#about li{display:flex;align-items:center;gap:1.1em;border-bottom:1px solid #ffffff1c;padding:1.1em 0;font-size:clamp(15px,1vw,25px);color:#f3efff;counter-increment:person}
+#about li:before{content:counter(person,decimal-leading-zero);font-size:.74em;letter-spacing:.1em;color:#b296ff}
+@media(max-width:1100px){#about{padding:52px 4%;gap:4%}}
+@media(max-width:860px){#about{grid-template-columns:1fr;gap:32px;padding:40px 6%}#about .crest{display:none}.legacy{width:min(100%,580px);justify-self:center}}
+@media(max-width:480px){#about ol{grid-template-columns:1fr}#about li{padding:.88em 0}.legacy>strong{letter-spacing:.14em}}
+</style>
+<article id="about" aria-labelledby="about-title">
+<figure class="crest"><img src="logo.png" alt="New World Order"><figcaption>ONE FAMILY<b>ONE ORDER</b></figcaption></figure>
+<div class="legacy">
+<strong>THE FOUNDATION OF OUR LEGACY</strong>
+<h2 id="about-title">ABOUT <span>US</span></h2>
+<h3>Management &amp; Founder</h3>
+<p>New World Order is more than a collection of alliances. It is a community built around teamwork, shared goals and the belief that every member can contribute to something bigger.</p>
+<ol><li>Dematrix</li><li>SK</li><li>Royal Rajasthan</li><li>Sairaj</li><li>Callisto</li><li>GJ</li><li>Mighty Demons</li></ol>
+</div></article>
+
 <script>
-const menu=document.querySelector('#links'),btn=document.querySelector('#toggle'),box=document.querySelector('dialog')
+const alliance=document.querySelector('#alliances'),rail=document.querySelector('#rail'),track=document.querySelector('#logos')
+const names=['Elite Gamerz','Warlords','Sentinels','Apex','Predators','Quantum','Strikers','Rising Stars','Dominators','Sarpanch Saab','Warriors']
+const count=names.length
+for(let copy=-1;copy<=1;copy++)names.forEach((name,i)=>{
+ const img=new Image()
+ img.src='alliances/'+(i+1)+'.webp'
+ img.alt=copy?'':'NWO '+name
+ img.draggable=false
+ track.append(img)
+})
+let pos=0,step=0,drag=null,last=null,shift=null,frame,visible=false
+const wrap=x=>((x%count)+count)%count
+function paint(x){
+ pos=wrap(x)
+ track.style.transform='translate3d('+(-(count+pos)*step)+'px,0,0)'
+}
+function measure(){
+ step=(track.children[count].getBoundingClientRect().left-track.firstElementChild.getBoundingClientRect().left)/count
+ paint(pos)
+}
+measure()
+new ResizeObserver(measure).observe(rail)
+// Reference recording advances about 1.5 card widths in ten seconds.
+function tick(now){
+ const dt=last===null?0:Math.min(100,now-last)
+ last=now
+ let advance=dt*0.00015
+ if(shift){
+  shift.ms+=dt
+  const t=Math.min(1,shift.ms/440),ease=t*t*(3-2*t)
+  advance+=shift.direction*(ease-shift.prev)
+  shift.prev=ease
+  if(t===1)shift=null
+ }
+ paint(pos+advance)
+ frame=requestAnimationFrame(tick)
+}
+function schedule(){
+ cancelAnimationFrame(frame)
+ last=null
+ if(visible&&!document.hidden&&!drag)frame=requestAnimationFrame(tick)
+}
+function move(direction){
+ shift={direction,ms:0,prev:0}
+}
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(rail)
+document.addEventListener('visibilitychange',schedule)
+alliance.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>move(i?1:-1))
+rail.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}}
+rail.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ shift=null;cancelAnimationFrame(frame)
+ drag={id:e.pointerId,x:e.clientX,start:pos}
+ rail.setPointerCapture(e.pointerId)
+}
+rail.onpointermove=e=>{if(drag&&drag.id===e.pointerId)paint(drag.start+(drag.x-e.clientX)/step)}
+rail.onpointerup=rail.onpointercancel=rail.onlostpointercapture=e=>{
+ if(!drag||drag.id!==e.pointerId)return
+ drag=null
+ schedule()
+}
+</script>
+
+<script>
+const podium=document.querySelector('.podium')
+const compactAwards=matchMedia('(max-width:720px)')
+function centerAwards(){
+ if(compactAwards.matches)podium.scrollLeft=(podium.scrollWidth-podium.clientWidth)/2
+}
+centerAwards()
+compactAwards.addEventListener('change',centerAwards)
+const stars=document.querySelector('#achievements canvas').getContext('2d')
+for(let i=0;i<3700;i++){
+ const r=Math.random()*330,a=i*2.4+r/260
+ stars.fillStyle='rgba(137,177,255,'+Math.random()*.108+')'
+ stars.beginPath();stars.arc(850+Math.cos(a)*r*1.25,340+Math.sin(a)*r,Math.random()*1.9,0,7);stars.fill()
+}
+const sections=Array.from(document.querySelectorAll('body>article'))
+const topBar=document.querySelector('header')
+const navItems=document.querySelectorAll('#links a')
+let currentSection
+function highlight(){
+ const middle=(topBar.getBoundingClientRect().bottom+innerHeight)/2
+ const active=sections.filter(el=>el.getBoundingClientRect().top<=middle).pop()
+ const target=active?'#'+active.id:'#home'
+ if(target===currentSection)return
+ currentSection=target
+ navItems.forEach(link=>link.hash===target?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'))
+}
+addEventListener('scroll',highlight,{passive:true})
+addEventListener('resize',highlight)
+addEventListener('load',highlight)
+document.fonts.ready.then(highlight)
+highlight()
+</script>
+<style>
+@font-face{font-family:Title;src:url(title.ttf);font-display:swap}
+
+main{display:grid;place-items:center;position:relative;text-align:center;isolation:isolate}
+main:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+main:before{content:"";z-index:-1;background:linear-gradient(#04062142,#040520ab 43%,#02041ba8 64%,#02061a40);border-top:1px solid #947bfe}
+section{padding:4vw 0 2vw;width:100%}
+h1 .word{display:inline-block;white-space:nowrap}
+h1 .word span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+ h1 .word span{animation:assemble 740ms cubic-bezier(.18,.72,.22,1) var(--delay) backwards}
+ main section h2{animation:unveil 740ms ease-out 1120ms backwards}
+ main section p{animation:lineIn 650ms ease-out 1580ms backwards}
+}
+@keyframes assemble{
+ 0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.68);filter:blur(8px)}
+ 68%{opacity:1;color:#c2f6ff;text-shadow:0 0 .17em #64ceff;filter:blur(0)}
+ 100%{opacity:1;transform:none}
+}
+@keyframes unveil{
+ from{opacity:0;clip-path:inset(0 50%)}
+ to{opacity:1;clip-path:inset(0)}
+}
+@keyframes lineIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font:normal min(11.5vw,32svh)/1 Title,Impact,sans-serif;letter-spacing:-.025em;margin:0;color:#eeeaff;text-shadow:0 0 32px #786dff44;white-space:nowrap}
+section h2{font:1000 2.38vw/1.2 Arial,sans-serif;color:#adebff;letter-spacing:.16em;margin:2.45vw 0 1.6vw;-webkit-text-stroke:.045em;text-shadow:0 4px 8px #000}
+section p{font-size:max(16px,1.56vw);color:#dad9ec;margin:0;text-shadow:0 2px 7px #000}
+
+@media(max-width:700px){section{padding:60px 4vw}h1{white-space:normal;font-size:18vw;line-height:.95;text-wrap:balance}section h2{font-size:4vw;margin:30px auto 16px;letter-spacing:.1em}section p{max-width:340px;margin:auto;line-height:1.5;text-wrap:balance}main:before{background:#02041b99}}
+main{overflow:hidden}
+
+section{min-width:0;padding-block:min(6vh,60px)}
+@media(max-width:365px){.brand img{width:42px}.brand span{width:46vw}#toggle{padding:9px}}
+</style>
+
+<script>
+const music=document.querySelector('audio')
+music.volume=.45
+music.play().catch(()=>document.addEventListener('click',()=>music.play().catch(()=>{}),{once:true}))
+const menu=document.querySelector('#links'),btn=document.querySelector('#toggle')
 function show(on){menu.classList.toggle('open',on);btn.setAttribute('aria-expanded',on);btn.textContent=on?'×':'☰'}
 btn.onclick=()=>show(!menu.classList.contains('open'))
 document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)})
-document.addEventListener('click',e=>{if(!btn.contains(e.target))show(false);let a=e.target.closest('a');if(a&&a.hash!=='#home'){e.preventDefault();box.querySelector('h2').textContent=a.textContent;box.showModal()}})
+document.addEventListener('click',e=>{if(!btn.contains(e.target))show(false)})
+;(()=>{
+ if(!window.IntersectionObserver || !Element.prototype.animate)return
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const running=new Map()
+ const targets='#achievements h2, .podium, #achievements p, .all-head, #rail, .community h2, .community li, .crest, .legacy>strong, .legacy h2, .legacy h3, .legacy p, .legacy li'
+ const observer=new IntersectionObserver(entries=>{
+  const groups=new Map()
+  for(const entry of entries){
+   const el=entry.target
+   if(!entry.isIntersecting){
+    running.get(el)?.cancel()
+    continue
+   }
+   if(reduced.matches || el.matches(':focus-within'))continue
+   const parent=el.parentElement
+   const index=groups.get(parent)||0
+   groups.set(parent,index+1)
+   const crest=el.matches('.crest')
+   const distance=innerWidth<=720?14:24
+   const animation=el.animate([
+    {opacity:0,transform:crest?'scale(.94)':'translateY('+distance+'px)'},
+    {opacity:1,transform:'none'}
+   ],{duration:crest?760:560,delay:Math.min(index,4)*65,easing:'cubic-bezier(.2,.75,.22,1)',fill:'backwards'})
+   running.set(el,animation)
+   animation.onfinish=animation.oncancel=()=>{if(running.get(el)===animation)running.delete(el)}
+  }
+ },{rootMargin:'0px 0px -24px 0px'})
+ document.querySelectorAll(targets).forEach(el=>observer.observe(el))
+ reduced.addEventListener('change',()=>{if(reduced.matches)running.forEach(a=>a.cancel())})
+ document.addEventListener('focusin',e=>running.get(e.target.closest(targets))?.cancel())
+})()
 </script></html>
