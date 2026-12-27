@@ -169,14 +169,22 @@ body>video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-inde
 <ol><li>Dematrix</li><li>SK</li><li>Royal Rajasthan</li><li>Sairaj</li><li>Callisto</li><li>GJ</li><li>Mighty Demons</li></ol>
 </div></article>
 
+<script src="preview.js"></script>
 <script>
 const alliance=document.querySelector('#alliances'),rail=document.querySelector('#rail'),track=document.querySelector('#logos')
 const names=['Elite Gamerz','Warlords','Sentinels','Apex','Predators','Quantum','Strikers','Rising Stars','Dominators','Sarpanch Saab','Warriors']
+const demoTeams=new URLSearchParams(location.search).get('preview')==='demo'?applyDemo():null
+if(demoTeams?.length){
+ names.splice(0,names.length,...demoTeams.map(t=>t.name))
+ while(names.length<5)names.push(...demoTeams.map(t=>t.name))
+}
 const count=names.length
 for(let copy=-1;copy<=1;copy++)names.forEach((name,i)=>{
  const img=new Image()
- img.src='alliances/'+(i+1)+'.webp'
- img.alt=copy?'':'NWO '+name
+ const team=demoTeams?.[i%demoTeams.length]
+ img.src=team?team.src:'alliances/'+(i+1)+'.webp'
+ if(team)img.title=team.name
+ img.alt=copy?'':(team?name:'NWO '+name)
  img.draggable=false
  track.append(img)
 })
