@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEW WORLD ORDER</title>
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070714;color:white;font-family:Arial,sans-serif}
+header{background:linear-gradient(100deg,#131128,#0b0c1c 66%,#110f24);border-top:clamp(2px,.2vw,4px) solid #38383a}
+nav,.brand,#links,a{display:flex;align-items:center}nav{height:min(5.13vw,105px);padding:0 5.22% 0 4.73%;justify-content:space-between;position:relative}
+a{color:#ccccdf;text-decoration:none;font-weight:700;font-size:min(1.11vw,23px);letter-spacing:-.025em;position:relative}
+.brand{gap:.8vw}.brand img{width:min(4.68vw,96px);aspect-ratio:1;object-fit:contain;background:black;border-radius:50%;border:1px solid #81bdff}
+.brand span{width:min(14.5vw,297px);aspect-ratio:297/40;background:url(brand.png) 11.82% 60.87%/689.56% auto;mix-blend-mode:lighten;transform:translateY(.23vw)}
+#links{gap:min(1.84vw,38px)}a[aria-current],a:hover{color:#9de9ff}
+#links a[aria-current]:after{content:"";position:absolute;top:calc(100% + .85vw);height:clamp(2px,.2vw,4px);width:100%;border-radius:8px;background:linear-gradient(90deg,#ac6bff,#89eeff);box-shadow:0 0 14px #987aff}
+#links .join{color:white;gap:.85vw;justify-content:center;background:linear-gradient(110deg,#793bd6,#5745d3);width:min(9.25vw,190px);height:min(3.28vw,67px);border:1px solid #ae85ff;border-radius:min(.65vw,13px);box-shadow:0 0 26px #8053ea33}
+.join svg{width:1em}.join:hover{filter:brightness(1.2)}button,dialog{background:#131128;color:white;border:1px solid #8261cf;border-radius:10px;padding:12px;cursor:pointer}#toggle{display:none}dialog{padding:26px;text-align:center;cursor:auto}dialog::backdrop{background:#0009}h2{margin-top:0}
+@media(max-width:1100px){
+nav{height:76px;padding:0 4%}.brand img{width:54px}.brand span{width:min(47vw,190px)}.brand{gap:10px}#toggle{display:block;font-size:22px;line-height:20px}#links{display:none;position:absolute;top:100%;left:0;width:100%;background:#100f23;padding:14px 5% 24px;gap:0;align-items:start;flex-direction:column;max-height:calc(100dvh - 80px);overflow:auto}#links.open{display:flex}#links a{font-size:17px;height:46px}#links a[aria-current]:after{top:92%}#links .join{width:140px;height:46px;margin-top:12px;gap:12px}}
+</style>
+<header><nav aria-label="Main"><a class="brand" href="#home" aria-label="New World Order home"><img src="logo.png" alt=""><span></span></a>
+<button id="toggle" aria-label="Menu" aria-controls="links" aria-expanded="false">☰</button>
+<div id="links"><a href="#home" aria-current="page">Home</a><a href="#achievements">Achievements</a><a href="#alliances">Alliances</a><a href="#offer">What We Offer?</a><a href="#leaders">Leaders</a><a href="#about">About Us</a><a class="join" href="#join">Join Us<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div></nav></header>
+<dialog><h2></h2><p>Coming soon</p><form method="dialog"><button>Close</button></form></dialog>
+<script>
+const menu=document.querySelector('#links'),btn=document.querySelector('#toggle'),box=document.querySelector('dialog')
+function show(on){menu.classList.toggle('open',on);btn.setAttribute('aria-expanded',on);btn.textContent=on?'×':'☰'}
+btn.onclick=()=>show(!menu.classList.contains('open'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)})
+document.addEventListener('click',e=>{if(!btn.contains(e.target))show(false);let a=e.target.closest('a');if(a&&a.hash!=='#home'){e.preventDefault();box.querySelector('h2').textContent=a.textContent;box.showModal()}})
+</script></html>
