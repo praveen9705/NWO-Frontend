@@ -54,21 +54,21 @@ a{display:block;text-align:center;color:#c6ccdd;text-decoration:none;margin-top:
 <div class="brand">NEW WORLD ORDER</div>
 <form id="login" autocomplete="off">
 <h1>Admin <span>Login</span></h1>
-<p>Use your demo credentials to preview the dashboard.</p>
+<p>Sign in to manage your alliance.</p>
 <label for="username"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0116 0v2"/></svg>Username</label>
 <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0116 0v2"/></svg>
 <input id="username" required autocapitalize="none" spellcheck="false" placeholder="Enter username"></div>
 <div class="labelrow"><label for="password"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3"/></svg>Password</label><button type="button" id="forgot" aria-expanded="false" aria-controls="help">Forgot password?</button></div>
 <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0110 0v3"/></svg><input id="password" type="password" required placeholder="Enter password">
 <button type="button" id="eye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></button></div>
-<p id="help" hidden>This is a demo. Select Quick fill credentials below, then sign in. No password reset is needed.</p>
+<p id="help" hidden>Contact the administrator to reset your password.</p>
 <label class="remember"><input type="checkbox" id="remember">Remember me on this device</label>
 <div role="alert" id="err"></div>
 <button class="action" type="submit">Sign in to dashboard <span aria-hidden="true">→</span></button>
-<div class="note">Demo mode active · <button type="button" id="fill">Quick fill credentials</button></div></form>
+</form>
 </div>
 <a href="../">← Back to website</a>
-</main><div class="status"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6q0 6 8 10 8-4 8-10V6Z"/></svg>Demo session</div>
+</main><div class="status"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6q0 6 8 10 8-4 8-10V6Z"/></svg>Admin Portal</div>
 <div id="dashboard" hidden>
 <header><img src="crest.jpg" alt="NWO"><h1 tabindex="-1">MIGHTY DEMONS</h1><button id="logout">Sign Out</button></header>
 <div class="grid" id="overview">
@@ -107,7 +107,7 @@ function reveal(on){
 }
 eye.onclick=()=>reveal(pass.type==='password')
 form.oninput=()=>{err.textContent=''}
-function displayDemo(active){
+function displayDashboard(active){
  form.reset()
  reveal(false)
  err.textContent=''
@@ -123,18 +123,6 @@ function displayDemo(active){
 const remember=byId('remember'),help=byId('help'),forgot=byId('forgot')
 function hint(open){help.hidden=!open;forgot.setAttribute('aria-expanded',String(open))}
 forgot.onclick=()=>hint(help.hidden)
-byId('fill').onclick=()=>{
- user.value='admin';pass.value='NWO@Demo27';err.textContent='';hint(false);reveal(false)
-}
-const key='nwo.demo.preview'
-function persist(on){try{if(on)localStorage.setItem(key,'yes');else localStorage.removeItem(key)}catch{}}
-form.onsubmit=e=>{
- e.preventDefault()
- if(user.value.trim()==='admin'&&pass.value==='NWO@Demo27'){persist(remember.checked);hint(false);return displayDemo(true)}
- err.textContent='Incorrect demo username or password. Try again.'
- pass.value=''
- pass.focus()
-}
-byId('logout').onclick=()=>{persist(false);displayDemo(false)}
-try{if(localStorage.getItem(key)==='yes')displayDemo(true)}catch{}
-</script><script src="dashboard.js"></script></body></html>
+</script><script src="../services/auth.js"></script>
+<script src="dashboard.js"></script>
+<script src="login.js"></script></body></html>
