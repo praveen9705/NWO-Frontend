@@ -1,0 +1,25 @@
+{
+  "name": "nwo-frontend",
+  "version": "1.0.0",
+  "description": "[New World Order](https://nwo-alliance.dustydew257.chatgpt.site) is a responsive Hitwicket alliance website.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/praveen9705/NWO-Frontend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/praveen9705/NWO-Frontend/issues"
+  },
+  "homepage": "https://github.com/praveen9705/NWO-Frontend#readme",
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
