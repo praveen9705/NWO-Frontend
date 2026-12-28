@@ -1,4 +1,5 @@
-﻿import { PlayerRequests } from "../services/player-requests.js";
+import { openRecruitment } from "./recruitment.js";
+import { PlayerRequests } from "../services/player-requests.js";
 import { LeaderAuth } from "../services/leader-auth.js";
 
 let leader = null;
@@ -284,8 +285,28 @@ function showDashboard() {
     cards.push([
       "Recruitment",
       "Final registration approvals",
+
       "recruitment",
-      "Open"
+      "Open",
+      () => {
+        if (Number(leader.is_recruiter) !== 1) return;
+
+        currentView = "recruitment";
+
+        const viewGeneration = ++generation;
+
+        clearInterval(refreshTimer);
+
+        $("ldGrid").classList.remove("ld-overview");
+
+        openRecruitment({
+          leader,
+          showDashboard,
+          isCurrent: () =>
+            generation === viewGeneration &&
+            currentView === "recruitment"
+        });
+      }
     ]);
   }
 
