@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration | New World Order</title>
+  <link rel="stylesheet" href="./register.css">
+</head>
+
+<body>
+
+<header>
+  <a href="../" class="brand">
+    <img src="../logo.png" alt="NWO">
+    <span>NEW WORLD ORDER</span>
+  </a>
+  <a href="../" class="back">← Home</a>
+</header>
+
+<main>
+  <section class="panel">
+
+    <img class="main-logo" src="../logo.png" alt="New World Order">
+
+    <div class="eyebrow">NEW WORLD ORDER</div>
+
+    <h1>JOIN THE ALLIANCE</h1>
+
+    <p class="subtitle">
+      Choose your role and submit your registration.
+    </p>
+
+    <form id="registrationForm">
+
+      <div class="roles">
+
+        <button type="button" class="role active"
+          data-role="player" aria-pressed="true">
+
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="7" r="4"/>
+            <path d="M4 21v-2a8 8 0 0116 0v2"/>
+          </svg>
+
+          <strong>PLAYER</strong>
+          <small>Join an alliance</small>
+
+        </button>
+
+        <button type="button" class="role"
+          data-role="leader" aria-pressed="false">
+
+          <svg viewBox="0 0 24 24">
+            <path d="M2 5l5 5 5-7 5 7 5-5-3 13H5Z"/>
+            <path d="M6 21h12"/>
+          </svg>
+
+          <strong>LEADER</strong>
+          <small>Lead an alliance</small>
+
+        </button>
+
+      </div>
+
+      <div class="fields">
+
+        <label>
+          In-game Name
+          <input id="gameName" required maxlength="100"
+            placeholder="Enter your game name">
+        </label>
+
+        <label>
+          Player Short ID
+          <input id="shortId" required
+            pattern="[a-zA-Z0-9]+"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Enter your Short ID">
+        </label>
+
+        <label class="full">
+          Select Alliance
+          <select id="alliance" required>
+            <option value="">Loading alliances...</option>
+          </select>
+        </label>
+
+        <div id="alliancePreview" class="full preview" hidden>
+          <img id="allianceLogo" alt="">
+          <div>
+            <strong id="allianceName"></strong>
+            <small id="allianceSlots"></small>
+          </div>
+        </div>
+
+        <label class="full">
+          Username
+          <input id="username" required
+            minlength="3" maxlength="50"
+            autocomplete="username"
+            autocapitalize="none"
+            placeholder="Choose a username">
+        </label>
+
+        <label>
+          Password
+          <input id="password" type="password" required
+            minlength="15" maxlength="128"
+            autocomplete="new-password"
+            placeholder="Create password">
+        </label>
+
+        <label>
+          Confirm Password
+          <input id="confirmPassword" type="password" required
+            minlength="15" maxlength="128"
+            autocomplete="new-password"
+            placeholder="Confirm password">
+        </label>
+
+      </div>
+
+      <p class="hint">Password must contain at least 15 characters.</p>
+
+      <label class="show-password">
+        <input type="checkbox" id="showPassword">
+        Show passwords
+      </label>
+
+      <div class="approval">
+        <strong>APPROVAL PROCESS</strong>
+        <p id="approvalFlow"></p>
+      </div>
+
+      <p id="message" role="alert"></p>
+
+      <button type="button" id="retry" hidden>
+        Retry loading alliances
+      </button>
+
+      <button type="submit" id="submit" disabled>
+        SUBMIT REGISTRATION →
+      </button>
+
+    </form>
+
+    <section id="success" hidden>
+      <div class="success-icon">✓</div>
+      <h2>REGISTRATION SUBMITTED</h2>
+      <p id="successMessage"></p>
+      <a href="../" class="home-link">Back to Home</a>
+    </section>
+
+  </section>
+</main>
+
+<script type="module" src="./register.js"></script>
+
+</body>
+</html>

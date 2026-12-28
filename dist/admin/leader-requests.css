@@ -1,0 +1,246 @@
+﻿#leaderRequestPage[hidden] {
+  display: none;
+}
+
+#leaderRequestPage {
+  padding: 2.5vw 5% 5vw;
+}
+
+#leaderRequestPage h2 {
+  font: normal clamp(36px, 3.2vw, 68px)/1.2 Title, sans-serif;
+  color: white;
+  background: none;
+  transform: none;
+  margin: 22px 0;
+  overflow-wrap: anywhere;
+}
+
+.lr-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lr-count {
+  color: #a6eaff;
+  font: normal clamp(19px, 1.6vw, 34px) Title, sans-serif;
+}
+
+.lr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.lr-card {
+  min-width: 0;
+  padding: clamp(20px, 1.8vw, 34px);
+  border-radius: 20px;
+  border: 1px solid #7057ad;
+  background: linear-gradient(
+    125deg,
+    #221c42f5,
+    #101129f5
+  );
+  box-shadow: 0 12px 30px #0003;
+  overflow-wrap: anywhere;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.lr-card:hover {
+  transform: translateY(-3px);
+  border-color: #a68aff;
+}
+
+.lr-team {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.lr-team img {
+  width: clamp(55px, 4vw, 85px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #a6eaff;
+  box-shadow: 0 0 20px #65bfff33;
+}
+
+.lr-team h3 {
+  font: normal clamp(24px, 1.8vw, 38px)/1.15 Title, sans-serif;
+  margin: 0;
+  color: white;
+}
+
+.lr-status {
+  display: inline-block;
+  color: #ffda81;
+  background: #ffca4114;
+  border: 1px solid #d6a64655;
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.lr-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid #ffffff16;
+  font-size: 15px;
+}
+
+.lr-row span {
+  color: #bcbcd7;
+}
+
+.lr-row strong {
+  color: #c5efff;
+  text-align: right;
+  min-width: 0;
+}
+
+.lr-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+#dashboard .lr-actions button {
+  flex: 1;
+  min-height: 46px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+#dashboard .lr-approve {
+  background: linear-gradient(110deg, #087b5c, #08734b);
+  border: 1px solid #38dfa377;
+  color: white;
+}
+
+#dashboard .lr-reject {
+  background: linear-gradient(110deg, #a62c50, #842444);
+  border: 1px solid #ff779477;
+  color: white;
+}
+
+#dashboard .lr-actions button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.lr-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  background: #14142dee;
+  border: 1px solid #594886;
+  border-radius: 18px;
+  color: #c3d7ed;
+  font-size: 17px;
+}
+
+#lrMessage {
+  color: #81ebc2;
+  margin: 12px 0 22px;
+  line-height: 1.5;
+}
+
+#lrMessage.error {
+  color: #ff9cab;
+}
+
+#lrDialog {
+  width: min(92%, 480px);
+  color: white;
+  background: #15152d;
+  border: 1px solid #8061c8;
+  border-radius: 20px;
+  padding: 28px;
+}
+
+#lrDialog::backdrop {
+  background: #030416cc;
+  backdrop-filter: blur(8px);
+}
+
+#lrDialog h3 {
+  font: normal 32px Title, sans-serif;
+  margin: 0 0 16px;
+}
+
+#lrDialog p {
+  line-height: 1.6;
+  color: #c5c9e5;
+  overflow-wrap: anywhere;
+}
+
+#lrDialog textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #61538e;
+  background: #090b1d;
+  color: white;
+  font: 16px Arial, sans-serif;
+  resize: vertical;
+}
+
+#lrDialog textarea[hidden] {
+  display: none;
+}
+
+#lrError {
+  color: #ff9cab !important;
+}
+
+@media (max-width: 1100px) {
+  .lr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  #leaderRequestPage {
+    padding: 24px 4% 40px;
+  }
+
+  .lr-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .lr-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .lr-row {
+    font-size: 14px;
+  }
+
+  .lr-team img {
+    width: 56px;
+  }
+
+  #lrDialog {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-card {
+    transition: none;
+  }
+}

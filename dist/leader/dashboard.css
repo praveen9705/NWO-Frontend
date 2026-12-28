@@ -1,0 +1,606 @@
+﻿body.leader-mode {
+  display: block;
+  padding: 0;
+  min-height: 100vh;
+  background: #07091b;
+}
+
+body.leader-mode::before {
+  background:
+    linear-gradient(#050720b8, #050720c9),
+    url("../poster.jpg") center/cover;
+}
+
+body.leader-mode main,
+body.leader-mode .status {
+  display: none;
+}
+
+#leaderDashboard {
+  min-height: 100vh;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.ld-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 5%;
+  background: #101027f5;
+  border-bottom: 1px solid #7859bd;
+}
+
+.ld-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.ld-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #9eeaff;
+}
+
+.ld-name {
+  font: normal 26px/1.2 Title, Impact, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.ld-caption {
+  color: #b8c7e1;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.ld-content {
+  width: 90%;
+  max-width: 1600px;
+  margin: auto;
+  padding: 36px 0 60px;
+}
+
+.ld-heading {
+  font: normal clamp(35px, 4vw, 52px)/1.1 Title, Impact, sans-serif;
+  text-transform: uppercase;
+  margin: 18px 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.ld-subtitle {
+  color: #bad5ee;
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.ld-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ld-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 190px;
+  padding: 26px;
+  border-radius: 19px;
+  border: 1px solid #7053ad;
+  background: linear-gradient(
+    135deg,
+    #211b40f5,
+    #101026f5
+  );
+  box-shadow: 0 8px 24px #0003;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.ld-card:hover {
+  transform: translateY(-3px);
+  border-color: #a18aff;
+}
+
+.ld-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: normal clamp(25px, 2.2vw, 34px)/1.15 Title, Impact, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.ld-icon {
+  width: 32px;
+  height: 32px;
+  color: #a6eaff;
+  flex-shrink: 0;
+}
+
+.ld-description {
+  color: #bbcee7;
+  font-size: 15px;
+  margin: 17px 0 24px;
+  overflow-wrap: anywhere;
+}
+
+.ld-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.ld-button {
+  background: linear-gradient(115deg, #7c39d6, #5744d4);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  font: bold 15px Arial, sans-serif;
+  padding: 12px 22px;
+  min-height: 44px;
+  cursor: pointer;
+  transition: filter .2s ease;
+}
+
+.ld-button:hover {
+  filter: brightness(1.18);
+}
+
+.ld-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.ld-approve {
+  background: linear-gradient(115deg, #087f61, #0b725d);
+}
+
+.ld-reject {
+  background: #48243b;
+  color: #ffb4c3;
+  border: 1px solid #803c57;
+}
+
+.ld-back {
+  background: #563fa8;
+  border: 1px solid #9e7df1;
+}
+
+.ld-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ld-message {
+  margin: 20px 0;
+  color: #8fffd1;
+  font-size: 15px;
+}
+
+.ld-error {
+  color: #ffadbf;
+}
+
+.ld-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 55px 20px;
+  background: #14142bf5;
+  border: 1px solid #67519a;
+  border-radius: 20px;
+  color: #c2cee3;
+  font-size: 17px;
+}
+
+.ld-badge {
+  display: inline-block;
+  background: #342761;
+  color: #b6eaff;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.ld-dialog {
+  width: min(92%, 470px);
+  max-height: 90svh;
+  overflow: auto;
+  padding: 28px;
+  border-radius: 20px;
+  background: #15152d;
+  color: white;
+  border: 1px solid #8062c5;
+}
+
+.ld-dialog::backdrop {
+  background: #030517bb;
+  backdrop-filter: blur(8px);
+}
+
+.ld-dialog textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 115px;
+  resize: vertical;
+  margin: 15px 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: #090b1c;
+  border: 1px solid #685d91;
+  color: white;
+  font: 16px Arial, sans-serif;
+}
+
+@media (max-width: 1050px) {
+  .ld-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .ld-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .ld-header {
+    padding: 12px 4%;
+    gap: 10px;
+  }
+
+  .ld-logo {
+    width: 43px;
+    height: 43px;
+  }
+
+  .ld-name {
+    font-size: 20px;
+  }
+
+  .ld-caption {
+    font-size: 11px;
+  }
+
+  .ld-content {
+    width: 92%;
+    padding-top: 22px;
+  }
+
+  .ld-card {
+    min-height: 155px;
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .ld-button {
+    font-size: 14px;
+    padding: 11px 16px;
+    flex-shrink: 0;
+  }
+
+  .ld-description {
+    margin: 13px 0 20px;
+    font-size: 14px;
+  }
+
+  .ld-title {
+    font-size: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-card,
+  .ld-button {
+    transition: none;
+  }
+
+  .ld-card:hover {
+    transform: none;
+  }
+}
+
+.ld-description > div {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+#pendingCount {
+  color: #a6eaff;
+  font-weight: bold;
+}
+
+.ld-card:focus-within {
+  border-color: #a6eaff;
+}
+
+.ld-dialog textarea:focus {
+  outline: 2px solid #97dcff;
+}
+
+.ld-dialog form {
+  text-align: left;
+}
+
+.ld-dialog [hidden] {
+  display: none !important;
+}
+
+.ld-button:focus-visible {
+  outline: 2px solid #a6eaff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 380px) {
+  .ld-actions {
+    gap: 8px;
+  }
+
+  .ld-button {
+    padding: 10px 13px;
+    font-size: 13px;
+  }
+}
+
+/* Leader dashboard - Admin dashboard alignment */
+
+html:has(body.leader-mode) {
+  width: 100%;
+  max-width: none;
+}
+
+body.leader-mode {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh;
+}
+
+body.leader-mode::before {
+  background:
+    linear-gradient(#050720bd, #050720bd),
+    url("../poster.jpg") center center / cover no-repeat;
+  position: fixed;
+  inset: 0;
+}
+
+#leaderDashboard {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+#leaderDashboard .ld-header {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  min-height: 74px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101027f7;
+  border-bottom: 1px solid #7352b8;
+}
+
+#leaderDashboard .ld-logo {
+  width: 50px;
+  height: 50px;
+  border: 1px solid #9ce5ff;
+}
+
+#leaderDashboard .ld-identity {
+  gap: 13px;
+}
+
+#leaderDashboard .ld-name {
+  font: normal 24px/1.15 Title, Impact, sans-serif;
+  text-transform: uppercase;
+  color: white;
+}
+
+#leaderDashboard .ld-caption {
+  font-size: 12px;
+  margin-top: 3px;
+  color: #b9cee7;
+}
+
+#leaderDashboard .ld-content {
+  width: 90%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 36px 0 55px;
+}
+
+#leaderDashboard .ld-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+#leaderDashboard .ld-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  min-height: 145px;
+  border: 1px solid #7051ac;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    #201b40f5,
+    #101027f5
+  );
+  box-shadow: none;
+  transition:
+    border-color .2s ease,
+    background .2s ease;
+}
+
+#leaderDashboard .ld-card:hover {
+  transform: none;
+  border-color: #a9eaff;
+  background: linear-gradient(
+    135deg,
+    #222040f5,
+    #11112df5
+  );
+}
+
+#leaderDashboard .ld-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: normal clamp(23px, 2vw, 29px)/1.15 Title, Impact, sans-serif;
+  color: #f6f5ff;
+}
+
+#leaderDashboard .ld-icon {
+  width: 29px;
+  height: 29px;
+  stroke-width: 1.6;
+  color: #a6eaff;
+}
+
+#leaderDashboard .ld-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#leaderDashboard .ld-button {
+  padding: 10px 20px;
+  min-height: 40px;
+  border-radius: 9px;
+  font: bold 14px Arial, sans-serif;
+}
+
+#leaderDashboard .ld-header .ld-button {
+  padding: 12px 20px;
+  font-size: 16px;
+}
+
+#leaderDashboard .ld-button:disabled {
+  opacity: .72;
+  cursor: not-allowed;
+}
+
+#leaderDashboard .ld-overview .ld-title {
+  flex-wrap: wrap;
+}
+
+#leaderDashboard .ld-overview .ld-card {
+  min-height: 145px;
+}
+
+#leaderDashboard .ld-inline-count {
+  color: #a6eaff;
+  font: normal 22px/1.1 Title, Impact, sans-serif;
+  white-space: nowrap;
+}
+
+#leaderDashboard .ld-message:empty,
+#leaderDashboard #ldHeading:empty,
+#leaderDashboard #ldNavigation:empty {
+  display: none;
+}
+
+#leaderDashboard .ld-description {
+  font-size: 15px;
+  color: #bcd0eb;
+}
+
+#leaderDashboard .ld-heading {
+  font: normal 44px/1.1 Title, Impact, sans-serif;
+  margin: 18px 0 10px;
+}
+
+@media (max-width: 1050px) {
+  #leaderDashboard .ld-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  #leaderDashboard .ld-title {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 650px) {
+  #leaderDashboard .ld-header {
+    padding: 11px 4%;
+    min-height: 65px;
+  }
+
+  #leaderDashboard .ld-content {
+    width: 92%;
+    padding: 24px 0 40px;
+  }
+
+  #leaderDashboard .ld-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  #leaderDashboard .ld-card,
+  #leaderDashboard .ld-overview .ld-card {
+    min-height: 130px;
+    padding: 19px;
+    border-radius: 15px;
+  }
+
+  #leaderDashboard .ld-logo {
+    width: 43px;
+    height: 43px;
+  }
+
+  #leaderDashboard .ld-name {
+    font-size: 19px;
+  }
+
+  #leaderDashboard .ld-caption {
+    font-size: 11px;
+  }
+
+  #leaderDashboard .ld-title {
+    font-size: 25px;
+    gap: 10px;
+  }
+
+  #leaderDashboard .ld-inline-count {
+    font-size: 20px;
+  }
+
+  #leaderDashboard .ld-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  #leaderDashboard .ld-button,
+  #leaderDashboard .ld-header .ld-button {
+    font-size: 14px;
+    padding: 10px 16px;
+    min-height: 42px;
+  }
+
+  #leaderDashboard .ld-heading {
+    font-size: 36px;
+  }
+}
+
