@@ -1,0 +1,83 @@
+﻿.recruitment-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recruitment-team {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.recruitment-team img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #a6eaff;
+}
+
+.recruitment-team h3 {
+  font: normal 28px/1.2 Title, Impact, sans-serif;
+  color: white;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.recruitment-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff18;
+  font-size: 15px;
+}
+
+.recruitment-row span {
+  color: #b9c6e0;
+}
+
+.recruitment-row strong {
+  color: #b6eaff;
+  text-align: right;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.recruitment-status {
+  align-self: flex-start;
+  padding: 6px 13px;
+  background: #1b443b;
+  color: #8fffd0;
+  border: 1px solid #378b71;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.recruitment-card .ld-actions {
+  margin-top: auto !important;
+  padding-top: 16px;
+}
+
+.recruitment-card .ld-actions button {
+  flex: 1;
+}
+
+@media (max-width: 650px) {
+  .recruitment-team img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .recruitment-team h3 {
+    font-size: 24px;
+  }
+
+  .recruitment-row {
+    font-size: 14px;
+  }
+}
