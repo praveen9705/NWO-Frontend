@@ -1,0 +1,33 @@
+#playerBoard .pvp.abrLineup{margin-top:26px}
+#playerBoard .abrHead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid #ffffff24}
+#playerBoard .abrHead small{font:700 12px Arial;letter-spacing:.16em;color:#b6eaff}
+#playerBoard .abrHead h2{margin:6px 0 0;text-align:left;font-size:clamp(28px,3vw,44px);font-weight:800;text-transform:uppercase;overflow-wrap:anywhere}
+#playerBoard .abrHead select{font:bold 15px Arial;color:white;background:#29204e;border:1px solid #906ceb;border-radius:11px;min-height:46px;padding:0 16px;cursor:pointer;color-scheme:dark}
+#playerBoard .abrHead select:focus-visible{outline:2px solid #b6eaff;outline-offset:3px}
+#playerBoard .abrLineup [role=status]:empty{display:none}
+@media(max-width:540px){
+ #playerBoard .abrHead{gap:10px;flex-wrap:nowrap}
+ #playerBoard .abrHead h2{font-size:23px}
+ #playerBoard .abrHead select{font-size:13px;padding:0 5px}
+}
+
+/* ABR over cards */
+#playerBoard .orderActions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-top:24px}
+#playerBoard .orderActions button{justify-content:center;color:white;background:linear-gradient(115deg,#7940d0,#5344c8);border:1px solid #9973e3;padding:12px 18px;border-radius:10px}
+#playerBoard .orderActions button:disabled{opacity:.5;cursor:wait}
+#playerBoard .orderPopup{width:min(96vw,990px);max-width:96vw;max-height:92dvh;padding:clamp(14px,2.5vw,28px)}
+#playerBoard .orderPopup[open]{display:flex;flex-direction:column;gap:12px}
+#playerBoard .orderPopup h2{margin:0;font-size:clamp(24px,3vw,38px)}
+#playerBoard .orderPopup h2+div{text-transform:uppercase;text-align:center;color:#b6eaff;font-weight:bold}
+#playerBoard .overCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9968e4 transparent}
+#playerBoard .overCards .pvpSlot{min-height:148px;border-top:3px solid var(--tone)}
+#playerBoard .overCards small:first-child{font-size:15px;text-transform:uppercase}
+#playerBoard .orderPopup footer{margin:0}
+#playerBoard .orderPopup footer button{background:#6944ce;padding:0 26px}
+body:has(.orderPopup[open]){overflow:hidden}
+@media(max-width:720px){
+ #playerBoard .overCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #playerBoard .orderActions button{flex:1 1 210px}
+ #playerBoard .overCards .pvpSlot{min-height:130px}
+}
+@media(max-height:400px){#playerBoard .orderPopup[open]{display:block}#playerBoard .orderPopup footer{margin-top:10px}}

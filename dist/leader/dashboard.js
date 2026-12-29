@@ -236,6 +236,12 @@ function showDashboard() {
 
   $("ldHeading").replaceChildren(heading, subtitle);
 
+  const rosterCard = createCard(
+    "Characters", "Edit character details and photos", "members", "Manage",
+    () => location.assign("../characters/?scope=leader")
+  );
+  $("ldGrid").append(rosterCard.card);
+
   const requests = createCard(
     "Player Requests",
     "Loading requests...",

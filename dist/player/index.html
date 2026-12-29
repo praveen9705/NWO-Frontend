@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+
+  <title>Player Login | New World Order</title>
+
+  <link rel="icon" href="../admin/crest.jpg">
+  <link rel="stylesheet" href="player.css">
+  <link rel="stylesheet" href="board.css">
+</head>
+
+<body>
+
+<main>
+  <section class="panel">
+
+    <img class="crest"
+         src="../admin/crest.jpg"
+         alt="New World Order">
+
+    <div class="brand">NEW WORLD ORDER</div>
+
+    <p id="loading" role="status">
+      Checking your session...
+    </p>
+
+    <form id="login" hidden>
+
+      <h1>PLAYER LOGIN</h1>
+
+      <p>Sign in to access your player dashboard.</p>
+
+      <label for="username">Username</label>
+
+      <div class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="7" r="4"/>
+          <path d="M4 21v-2a8 6 0 0116 0v2"/>
+        </svg>
+
+        <input id="username"
+               autocomplete="username"
+               autocapitalize="none"
+               spellcheck="false"
+               placeholder="Enter username"
+               required>
+      </div>
+
+      <div class="labelrow">
+        <label for="password">Password</label>
+
+        <button type="button" id="forgot">
+          Forgot password?
+        </button>
+      </div>
+
+      <div class="field">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="11" rx="2"/>
+          <path d="M7 10V7a5 5 0 0110 0v3"/>
+        </svg>
+
+        <input id="password"
+               type="password"
+               autocomplete="current-password"
+               placeholder="Enter password"
+               required>
+
+        <button type="button"
+                id="eye"
+                aria-label="Show password"
+                aria-pressed="false">
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M3 3L21 21"/>
+          </svg>
+
+        </button>
+      </div>
+
+      <p id="help" hidden>
+        Contact your alliance leader for account assistance.
+      </p>
+
+      <label class="remember">
+        <input type="checkbox" id="remember">
+        Remember me on this device
+      </label>
+
+      <button class="action" id="submit" type="submit">
+        SIGN IN TO DASHBOARD &rarr;
+      </button>
+
+      <a class="register" href="../register/">
+        Register as Player
+      </a>
+
+      <div class="note">
+        Your account must be approved by the recruitment team.
+      </div>
+
+    </form>
+
+    <section id="dashboard" hidden>
+
+      <h2>PLAYER PROFILE</h2>
+
+      <p id="gameName"></p>
+
+      <div class="row">
+        Short ID
+        <b id="shortId"></b>
+      </div>
+
+      <div class="row">
+        Alliance
+        <b id="allianceName"></b>
+      </div>
+
+      <div class="row">
+        Rank
+        <b id="rank"></b>
+      </div>
+
+      <div class="row">
+        Alliance Leader
+        <b id="leaderName"></b>
+      </div>
+
+      <div class="row">
+        Members
+        <b id="members"></b>
+      </div>
+
+      <div class="row">
+        Joined
+        <b id="joinedDate"></b>
+      </div>
+
+      <button class="action" id="logout">
+        Sign Out
+      </button>
+
+    </section>
+
+    <div role="alert" id="err"></div>
+
+  </section>
+
+  <a href="../">&larr; Back to website</a>
+
+</main>
+
+<div class="status">Player Portal</div>
+
+<script type="module" src="player.js"></script>
+
+</body>
+</html>
