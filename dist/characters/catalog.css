@@ -1,0 +1,73 @@
+@font-face{font-family:Title;src:url(../title.ttf)}
+*{box-sizing:border-box}
+body{margin:0;color:#f8f9ff;background:linear-gradient(#050722c9,#04051bea),url(../poster.jpg) center/cover fixed #080b21;font:15px/1.45 Arial,sans-serif;color-scheme:dark}
+header,.bar,li,.identity{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+header{padding:16px 5%;background:#0f1128;border-bottom:1px solid #62479c}
+main{width:92%;max-width:1300px;margin:32px auto 90px}
+h1,h2,h3,header strong{font:normal 32px/1.15 Title,Impact,sans-serif;margin:0;overflow-wrap:anywhere}
+header strong{font-size:23px}h1{font-size:clamp(36px,4vw,58px);text-transform:uppercase;margin-bottom:24px}
+h3{font-size:26px;flex:1;min-width:110px}
+a,button,input,select{font:inherit;color:white;padding:10px 14px;border:1px solid #7057ac;border-radius:10px;min-height:44px;max-width:100%}
+a,button{font-weight:bold;text-decoration:none;cursor:pointer;background:linear-gradient(120deg,#793fcb,#5242d1)}
+button:disabled{opacity:.52;cursor:default}
+input,select{background:#090b22}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid #8aeaff}
+#search{flex:1;min-width:min(100%,230px)}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+article,section,dialog{border:1px solid #634997;border-radius:18px;background:linear-gradient(125deg,#201b40fa,#0d1027fa);padding:20px;color:white}
+article{display:flex;flex-direction:column;overflow-wrap:anywhere}
+article button{margin-top:auto}
+article.selected{border-color:#87deff}
+.selected button,li button,#close{background:#302950}
+section{margin-bottom:24px}
+p{color:#ccd1eb;margin:12px 0}
+small,#count,#status,#feedback{color:#aceaff}
+#status,#feedback{position:sticky;top:0;background:#14142d;border-radius:8px;z-index:1}
+#status:not(:empty),#feedback:not(:empty){padding:10px}
+.avatar{width:68px;aspect-ratio:1;display:grid;position:relative;place-items:center;background:#322961;border-radius:50%;overflow:hidden;border:1px solid #90dfff;color:#d0f4ff;font:bold 22px Arial}
+.avatar>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ol{padding:0;margin:0;counter-reset:item}li{padding:10px 0;border-bottom:1px solid #ffffff22;counter-increment:item}
+li:before{content:counter(item);color:#aeeaff}
+li strong{flex:1;overflow-wrap:anywhere}
+li .avatar{width:42px;font-size:14px}
+dialog{width:min(94%,550px);max-height:90svh}dialog::backdrop{background:#04051bd9;backdrop-filter:blur(5px)}
+label{display:block;margin:12px 0;font-weight:bold}label input{display:block;margin-top:5px;font-weight:normal;width:100%}
+#photo .avatar{width:110px}#photo canvas{border-radius:50%;width:120px}
+@media(max-width:550px){article,section,dialog{padding:14px}li{gap:6px}li button{padding:8px}header strong{font-size:18px}}
+
+/* Player tiers */
+#cards article select{width:100%;margin:10px 0}
+#order li select{width:155px}
+#order li button{min-width:44px}
+@media(max-width:620px){
+ #order li strong{flex:1 1 calc(100% - 100px)}
+ #order li select{flex:1 1 110px;min-width:0;padding:6px}
+}
+
+/* Copy quantities */
+#cards:has(.copies){align-items:start}
+#cards .copies{border-top:1px solid #ffffff24;padding-top:12px}
+#cards .copies>label{display:flex;align-items:center;justify-content:space-between;color:#b5eaff}
+#cards .copies>label select{width:90px;margin:0}
+#cards .copies>div label{display:block;margin-top:14px;font-weight:bold}
+#cards .copies>div select{margin:5px 0 0;font-weight:400}
+#quickSave{position:fixed;right:4%;bottom:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;box-shadow:0 4px 20px #05051599}
+#quickSave:disabled{display:none}
+body:has(#quickSave){scroll-padding-bottom:80px}
+.copies select{scroll-margin-bottom:85px}
+@media(max-width:600px){#quickSave{width:92%}}
+
+.copyDialog[open]{display:flex;flex-direction:column;gap:16px;width:min(94vw,490px);padding:clamp(16px,4vw,26px);background:linear-gradient(135deg,#221c44,#0e1028);border-color:#8870d3;box-shadow:0 20px 80px #040518aa;overflow:auto}
+.copyDialog .identity{flex-wrap:nowrap}
+.copyDialog h2{flex:1;min-width:0;font-size:clamp(22px,5vw,32px)}
+.copyDialog .avatar{width:50px;flex:none}
+.copyDialog .identity button{background:#302950}
+.copyDialog label{display:flex;align-items:center;justify-content:space-between;gap:10px;overflow-wrap:anywhere;color:#c5eaff;font-weight:bold}
+.copyDialog select{width:48%;flex:none;font-weight:normal}
+.copyFields{overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.copyFields label{border-top:1px solid #ffffff24;padding:12px 0}
+.copyDialog select:focus-visible{outline:2px solid #9ceaff}
+body:has(.copyDialog[open]){overflow:hidden}
+@media(max-width:420px){.copyFields label{display:grid;grid-template-columns:1fr}.copyFields select{width:100%}}
+@media(max-height:470px){.copyFields{overflow:visible;flex:none}}

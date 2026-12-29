@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>NWO | Characters</title>
+<link rel="stylesheet" href="catalog.css"><script type="module" src="catalog.js"></script>
+</head><body>
+<header><a id="back" href="../player/">← Dashboard</a><strong>NEW WORLD ORDER</strong></header>
+<main>
+<h1 id="title">Character roster</h1>
+<section id="lineup" hidden>
+<div class="bar"><h2>My Player List</h2><button id="save" disabled>Save Player List</button></div>
+<ol id="order"></ol><p id="empty">Select characters below, then arrange them in playing order.</p>
+</section>
+<div class="bar filters"><input type="search" id="search" placeholder="Search name, SA or trait" aria-label="Search characters">
+<select id="role" aria-label="Role"><option value="">All roles</option></select>
+<span id="count"></span></div>
+<p role="status" id="status">Loading roster…</p>
+<div id="cards"></div>
+</main>
+<dialog id="edit" aria-labelledby="heading">
+<form id="editor">
+<div class="bar"><h2 id="heading">Edit character</h2><button type="button" id="close">Close</button></div>
+<p>Changes apply to the shared roster for every alliance.</p>
+<div id="photo"></div>
+<label>Choose profile photo<input id="file" type="file" accept="image/jpeg,image/webp,image/png"></label>
+<p>JPG, PNG or WebP up to 8 MB. Check the square crop before uploading.</p>
+<button id="upload" type="button" disabled>Upload photo</button>
+<p id="feedback" role="status"></p>
+<div id="fields"></div><button id="update">Save character details</button>
+</form></dialog></body></html>

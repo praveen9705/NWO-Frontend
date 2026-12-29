@@ -1,0 +1,60 @@
+﻿@import url("../leader/leader.css");
+
+main {
+  width: min(100%, 440px);
+}
+
+#gameName {
+  color: #a6eaff;
+  font-size: 19px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  margin: 16px 0;
+}
+
+#rank {
+  color: #bca5ff;
+  font-size: 16px;
+}
+
+#dashboard .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 15px 0;
+  font-size: 14px;
+  border-top: 1px solid #ffffff26;
+}
+
+#dashboard .row b {
+  max-width: 65%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin-top: 18px;
+  color: #bdc5df;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#err:not(:empty) {
+  margin-top: 14px;
+}
+
+@media (max-width: 480px) {
+  #dashboard .row {
+    font-size: 13px;
+    gap: 10px;
+  }
+
+  #gameName {
+    font-size: 17px;
+  }
+
+  .action {
+    min-height: 46px;
+  }
+}
